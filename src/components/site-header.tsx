@@ -4,7 +4,8 @@ import { Droplet, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
-import { buttonVariants } from "@/components/ui/button";
+import { useAuth } from "@/components/auth-provider";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 const links = [
   { href: "/donation-requests", label: "Donation requests" },
@@ -12,8 +13,42 @@ const links = [
 ];
 
 export function SiteHeader() {
+  const { user, loading, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+
+  const account = loading ? null : user ? (
+    <>
+      <Link href="/dashboard" onClick={close} className="flex items-center gap-2 text-sm font-medium">
+        {user.avatar && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={user.avatar} alt="" className="size-8 rounded-full object-cover" />
+        )}
+        Dashboard
+      </Link>
+      <Button
+        variant="outline"
+        onClick={() => logout().catch(() => alert("Could not log out. Please try again."))}
+      >
+        Log out
+      </Button>
+    </>
+  ) : (
+    <>
+      <Link href="/login" onClick={close} className={buttonVariants({ variant: "outline" })}>
+        Log in
+      </Link>
+      <Link href="/register" onClick={close} className={buttonVariants()}>
+        Join as donor
+      </Link>
+    </>
+  );
+
+  const navLinks = links.map((link) => (
+    <Link key={link.href} href={link.href} onClick={close} className="text-sm font-medium hover:text-primary">
+      {link.label}
+    </Link>
+  ));
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background">
@@ -24,17 +59,8 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} className="text-sm font-medium hover:text-primary">
-              {link.label}
-            </Link>
-          ))}
-          <Link href="/login" className={buttonVariants({ variant: "outline" })}>
-            Log in
-          </Link>
-          <Link href="/register" className={buttonVariants()}>
-            Join as donor
-          </Link>
+          {navLinks}
+          {account}
         </nav>
 
         <button
@@ -49,14 +75,9 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav className="flex flex-col gap-1 border-t px-4 py-3 md:hidden">
-          {[...links, { href: "/login", label: "Log in" }, { href: "/register", label: "Join as donor" }].map(
-            (link) => (
-              <Link key={link.href} href={link.href} onClick={close} className="py-2 text-sm font-medium">
-                {link.label}
-              </Link>
-            ),
-          )}
+        <nav className="flex flex-col items-start gap-4 border-t px-4 py-4 md:hidden">
+          {navLinks}
+          {account}
         </nav>
       )}
     </header>
