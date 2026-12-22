@@ -44,7 +44,10 @@ export function SiteHeader() {
     </>
   );
 
-  const navLinks = links.map((link) => (
+  // Funding is for logged-in users only.
+  const allLinks = user ? [...links, { href: "/funding", label: "Funding" }] : links;
+
+  const navLinks = allLinks.map((link) => (
     <Link key={link.href} href={link.href} onClick={close} className="text-sm font-medium hover:text-primary">
       {link.label}
     </Link>
