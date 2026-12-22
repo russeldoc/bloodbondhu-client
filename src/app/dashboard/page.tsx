@@ -1,12 +1,10 @@
-"use client";
+import type { Metadata } from "next";
 
-import { useAuth } from "@/components/auth-provider";
-import { DonorHome } from "@/components/dashboard/donor-home";
-import { StaffHome } from "@/components/dashboard/staff-home";
+import { DashboardHome } from "./dashboard-home";
+
+export const metadata: Metadata = { title: "Dashboard" };
+export const instant = false;
 
 export default function DashboardPage() {
-  const { user } = useAuth();
-
-  if (!user) return null;
-  return user.role === "donor" ? <DonorHome /> : <StaffHome />;
+  return <DashboardHome />;
 }

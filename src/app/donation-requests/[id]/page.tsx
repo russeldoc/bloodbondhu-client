@@ -5,6 +5,7 @@ import { RequireAuth } from "@/components/require-auth";
 
 import { RequestDetails } from "./request-details";
 
+export const instant = false;
 export const metadata: Metadata = { title: "Request details" };
 
 export default function RequestDetailsPage() {
