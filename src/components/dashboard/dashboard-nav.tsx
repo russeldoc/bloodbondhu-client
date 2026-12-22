@@ -8,13 +8,20 @@ import { useAuth } from "@/components/auth-provider";
 export function DashboardNav() {
   const pathname = usePathname();
   const { user } = useAuth();
+  const role = user?.role;
 
   const links = [
     { href: "/dashboard", label: "Home" },
     { href: "/dashboard/profile", label: "Profile" },
-    { href: "/dashboard/requests", label: "My requests" },
-    // Volunteers cannot create requests.
-    ...(user?.role === "volunteer" ? [] : [{ href: "/dashboard/requests/new", label: "New request" }]),
+    // Volunteers cannot create requests, so they have none of their own.
+    ...(role === "volunteer" ? [] : [
+      { href: "/dashboard/requests", label: "My requests" },
+      { href: "/dashboard/requests/new", label: "New request" },
+    ]),
+    ...(role === "admin" || role === "volunteer"
+      ? [{ href: "/dashboard/all-requests", label: "All requests" }]
+      : []),
+    ...(role === "admin" ? [{ href: "/dashboard/users", label: "Users" }] : []),
   ];
 
   return (
