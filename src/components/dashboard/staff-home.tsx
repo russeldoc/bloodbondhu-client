@@ -1,5 +1,6 @@
 "use client";
 
+import { RequestChart } from "@/components/dashboard/request-chart";
 import { useAuth } from "@/components/auth-provider";
 import { Card, CardContent } from "@/components/ui/card";
 import { useApi } from "@/hooks/use-api";
@@ -53,6 +54,7 @@ export function StaffHome() {
           {stats.requestsByStatus.done} · Canceled {stats.requestsByStatus.canceled}
         </p>
       )}
+      <RequestChart />
     </>
   );
 }
