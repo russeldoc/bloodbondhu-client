@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { useAuth } from "@/components/auth-provider";
@@ -91,7 +92,10 @@ export function UserManagement() {
                       {self ? (
                         "You"
                       ) : (
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Link href={`/dashboard/users/${user.id}/donations`} className="text-primary underline">
+                            Donations
+                          </Link>
                           <Button
                             variant="outline"
                             disabled={busy}

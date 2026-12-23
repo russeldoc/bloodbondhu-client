@@ -18,10 +18,12 @@ export function DashboardNav() {
       { href: "/dashboard/requests", label: "My requests" },
       { href: "/dashboard/requests/new", label: "New request" },
     ]),
+    { href: "/dashboard/donations", label: "My donations" },
     ...(role === "admin" || role === "volunteer"
       ? [{ href: "/dashboard/all-requests", label: "All requests" }]
       : []),
     ...(role === "admin" ? [{ href: "/dashboard/users", label: "Users" }] : []),
+    { href: "/funding", label: "Funding" },
   ];
 
   return (
