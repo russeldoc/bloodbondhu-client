@@ -32,6 +32,7 @@ export function Funding() {
     pagination: Pagination;
     totalAmount: number;
     currency: string;
+    scope: "all" | "own";
   }>(`/fundings?page=${page}&limit=10`, true);
 
   async function give(event: React.FormEvent) {
@@ -57,7 +58,13 @@ export function Funding() {
       <h1 className="text-3xl font-bold">Funding</h1>
       <p className="mt-2 text-muted-foreground">
         Contributions help keep BloodBondhu running.
-        {data && <> Total raised: <strong>{formatMoney(data.totalAmount, data.currency)}</strong>.</>}
+        {data && (
+          <>
+            {" "}
+            {data.scope === "all" ? "Total raised" : "Your total contributions"}:{" "}
+            <strong>{formatMoney(data.totalAmount, data.currency)}</strong>.
+          </>
+        )}
       </p>
 
       <Card className="mt-6">
@@ -88,10 +95,14 @@ export function Funding() {
         </CardContent>
       </Card>
 
-      <h2 className="mt-10 text-xl font-semibold">Contributions</h2>
+      <h2 className="mt-10 text-xl font-semibold">
+        {data?.scope === "own" ? "Your contributions" : "Contributions"}
+      </h2>
       {loading && !data && <p className="mt-4 text-muted-foreground">Loading...</p>}
       {loadError && <p role="alert" className="mt-4 text-destructive">{loadError}</p>}
-      {data?.fundings.length === 0 && <p className="mt-4 text-muted-foreground">No contributions yet.</p>}
+      {data?.fundings.length === 0 && <p className="mt-4 text-muted-foreground">
+          {data.scope === "own" ? "You have not contributed yet." : "No contributions yet."}
+        </p>}
       {data && data.fundings.length > 0 && (
         <div className="mt-4 overflow-x-auto rounded-lg border">
           <table className="w-full min-w-[24rem] text-left text-sm">
