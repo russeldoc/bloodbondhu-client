@@ -18,7 +18,7 @@ export function EditRequest() {
 
   if (!request || !user) return <p>{loading ? "Loading..." : error}</p>;
 
-  if (user.role !== "admin" && !(user.role === "donor" && request.createdBy === user.id)) {
+  if (user.role !== "admin" && request.createdBy !== user.id) {
     return <p>You cannot edit this request.</p>;
   }
 

@@ -26,7 +26,7 @@ export function Profile() {
     ["Location", `${user.upazila}, ${user.district}`],
     ["Role", user.role],
     ["Status", user.status],
-    ...(user.role === "donor" ? [["Shown in donor search", user.donorSearchVisible ? "Yes" : "No"]] : []),
+    ["Shown in donor search", user.donorSearchVisible ? "Yes" : "No"],
   ];
 
   return (
@@ -86,7 +86,7 @@ function ProfileForm({ user, onClose }: { user: User; onClose: () => void }) {
           bloodGroup,
           district,
           upazila,
-          ...(user.role === "donor" && { donorSearchVisible: visible }),
+          donorSearchVisible: visible,
           ...(file && { avatar: await uploadImage(file) }),
         },
       });
@@ -131,12 +131,10 @@ function ProfileForm({ user, onClose }: { user: User; onClose: () => void }) {
           setUpazila(u);
         }}
       />
-      {user.role === "donor" && (
-        <label className="flex items-center gap-2 text-sm sm:col-span-2">
-          <input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} className="accent-primary" />
-          Show me in donor search
-        </label>
-      )}
+      <label className="flex items-center gap-2 text-sm sm:col-span-2">
+        <input type="checkbox" checked={visible} onChange={(e) => setVisible(e.target.checked)} className="accent-primary" />
+        Show me in donor search
+      </label>
       {error && <p role="alert" className="text-sm text-destructive sm:col-span-2">{error}</p>}
       <div className="flex gap-2 sm:col-span-2">
         <Button type="submit" disabled={saving}>{saving ? "Saving..." : "Save"}</Button>

@@ -14,7 +14,7 @@ export function NewRequest() {
 
   if (!user) return null;
 
-  if (user.status !== "active" || user.role === "volunteer" || !user.canCreateDonationRequests) {
+  if (user.status !== "active" || !user.canCreateDonationRequests) {
     return <p>You are not allowed to create donation requests.</p>;
   }
 

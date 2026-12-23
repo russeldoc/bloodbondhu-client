@@ -13,11 +13,8 @@ export function DashboardNav() {
   const links = [
     { href: "/dashboard", label: "Home" },
     { href: "/dashboard/profile", label: "Profile" },
-    // Volunteers cannot create requests, so they have none of their own.
-    ...(role === "volunteer" ? [] : [
-      { href: "/dashboard/requests", label: "My requests" },
-      { href: "/dashboard/requests/new", label: "New request" },
-    ]),
+    { href: "/dashboard/requests", label: "My requests" },
+    { href: "/dashboard/requests/new", label: "New request" },
     { href: "/dashboard/donations", label: "My donations" },
     ...(role === "admin" || role === "volunteer"
       ? [{ href: "/dashboard/all-requests", label: "All requests" }]

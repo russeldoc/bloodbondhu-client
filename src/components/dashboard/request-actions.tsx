@@ -23,7 +23,7 @@ export function RequestActions({ request, onChanged }: Props) {
 
   const isOwner = request.createdBy === user.id;
   // These only decide what to show. The API enforces the permissions.
-  const canManage = user.role === "admin" || (user.role === "donor" && isOwner);
+  const canManage = user.role === "admin" || isOwner;
   const canSetStatus = request.donationStatus === "inprogress" && (isOwner || user.role !== "donor");
   const path = `/donation-requests/${request.id}`;
 

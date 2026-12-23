@@ -28,7 +28,7 @@ export function RequestDetails() {
   }
 
   const canDonate =
-    user?.role === "donor" && request.donationStatus === "pending" && request.createdBy !== user.id;
+    user?.status === "active" && request.donationStatus === "pending" && request.createdBy !== user.id;
 
   async function accept() {
     setBusy(true);
