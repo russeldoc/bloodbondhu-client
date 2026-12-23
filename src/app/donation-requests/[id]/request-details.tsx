@@ -27,8 +27,11 @@ export function RequestDetails() {
     return <p className="p-10 text-center">{loading ? "Loading..." : error}</p>;
   }
 
-  const canDonate =
+  const isOpenForYou =
     user?.status === "active" && request.donationStatus === "pending" && request.createdBy !== user.id;
+  // A donor can only give blood of their own group.
+  const canDonate = isOpenForYou && request.bloodGroup === user?.bloodGroup;
+  const wrongGroup = isOpenForYou && !canDonate;
 
   async function accept() {
     setBusy(true);
@@ -78,6 +81,14 @@ export function RequestDetails() {
 
           {actionError?.id === request.id && (
             <p role="alert" className="mt-4 text-sm text-destructive">{actionError.message}</p>
+          )}
+
+          {wrongGroup && (
+            <p className="mt-6 rounded-lg border p-4 text-sm">
+              {user?.bloodGroup
+                ? `Only donors with blood group ${request.bloodGroup} can donate to this request. Your blood group is ${user.bloodGroup}.`
+                : "Add your blood group to your profile to donate."}
+            </p>
           )}
 
           {canDonate && confirmingId !== request.id && (
