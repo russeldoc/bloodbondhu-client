@@ -1,7 +1,7 @@
 # BloodBondhu Server
 
 **Live site:** https://bloodbondhu-client.vercel.app/
-**API address:** add your server's Vercel address here, for example `https://bloodbondhu-server.vercel.app`
+**API address:** https://bloodbondhu-server.vercel.app/
 
 BloodBondhu is a blood donation platform for Bangladesh. This repository is the **REST API**: it handles accounts, roles, donation requests, donor search, donation records, funding, dashboard statistics and the chatbot. The web client is a separate repository (**BloodBondhu Client**, add the link here).
 
